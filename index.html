@@ -5,79 +5,99 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>初一英语背词读音与周末抽默</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: #f6f6f3; color: #2c2c2a; line-height: 1.6; padding-bottom: 60px; }
-  .wrap { max-width: 820px; margin: 0 auto; padding: 16px; }
-  h1 { font-size: 20px; font-weight: 600; margin: 12px 0 2px; }
-  .sub { color: #6b6a66; font-size: 13px; margin-bottom: 14px; }
-  .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
-  .tab { flex: 1; text-align: center; padding: 10px 0; border-radius: 10px; border: 1px solid #d8d6cf; background: #fff; cursor: pointer; font-size: 15px; font-weight: 500; color: #5f5e5a; }
-  .tab.active { background: #185FA5; border-color: #185FA5; color: #fff; }
+  :root {
+    color-scheme: light;
+    --ink: #172843;
+    --muted: #4c5c72;
+    --line: #dce4ed;
+    --blue: #174f9d;
+    --wash: #eaf2ff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f3f6fa; color: var(--ink); font: 16px/1.5 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  button, select { font: inherit; color: inherit; }
+  button, select { cursor: pointer; }
+  button:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid #075ab3; outline-offset: 3px; }
+  [hidden] { display: none !important; }
+  .wrap { max-width: 760px; margin: auto; padding: 20px 16px 28px; }
+  .app-title { margin: 0 0 14px; font-size: 22px; letter-spacing: .02em; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; background: #e4ebf4; padding: 4px; border-radius: 14px; margin-bottom: 16px; }
+  .tab { min-height: 46px; border: 0; border-radius: 11px; background: transparent; font-weight: 650; color: var(--muted); }
+  .tab.active { background: #fff; color: var(--blue); box-shadow: 0 1px 4px #17284315; }
   .panel { display: none; }
   .panel.active { display: block; }
-  .weekbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-  .wbtn { padding: 6px 12px; border-radius: 8px; border: 1px solid #d8d6cf; background: #fff; font-size: 13px; cursor: pointer; color: #444; }
-  .wbtn.active { background: #534AB7; color: #fff; border-color: #534AB7; }
-  .daycard { background: #fff; border: 1px solid #e2e0da; border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
-  .daytitle { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
-  .daymeta { font-size: 12px; color: #888780; margin-bottom: 8px; }
-  .playall { float: right; font-size: 12px; padding: 3px 10px; border-radius: 6px; border: 1px solid #0F6E56; color: #0F6E56; background: #fff; cursor: pointer; }
-  .words { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px; }
-  .wrow { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 8px; background: #fafaf8; border: 1px solid #eeece6; cursor: pointer; }
-  .wrow:active { background: #E6F1FB; }
-  .wtext { flex: 1; min-width: 0; }
-  .wen { font-family: Georgia, serif; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .wcn { font-size: 12px; color: #888780; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .badge { font-size: 10px; padding: 1px 6px; border-radius: 4px; color: #fff; flex-shrink: 0; }
-  .b-new { background: #534AB7; }
-  .b-old { background: #0F6E56; }
-  .spk { color: #185FA5; font-size: 14px; flex-shrink: 0; }
-  .quizcard { background: #fff; border: 1px solid #e2e0da; border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
-  .quizcard h3 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
-  .quizinfo { font-size: 13px; color: #6b6a66; margin-bottom: 12px; }
-  .bigbtn { display: block; width: 100%; padding: 14px 0; border: none; border-radius: 10px; background: #BA7517; color: #fff; font-size: 16px; font-weight: 500; cursor: pointer; margin-top: 8px; }
-  .bigbtn.secondary { background: #fff; color: #BA7517; border: 1px solid #BA7517; }
-  .rowopts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-  .optbtn { flex: 1; min-width: 100px; padding: 10px 0; border-radius: 8px; border: 1px solid #d8d6cf; background: #fff; font-size: 13px; cursor: pointer; }
-  .optbtn.active { background: #0F6E56; color: #fff; border-color: #0F6E56; }
-  .qgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; margin-top: 14px; }
-  .qcard { background: #fff; border: 1px solid #e2e0da; border-radius: 10px; padding: 10px 12px; }
-  .qnum { font-size: 11px; color: #888780; }
-  .qcn { font-size: 15px; font-weight: 500; margin: 2px 0; }
-  .qpos { font-size: 11px; color: #888780; }
-  .qen { font-family: Georgia, serif; font-size: 16px; margin-top: 6px; padding: 6px 8px; border-radius: 6px; background: #EAF3DE; color: #173404; cursor: pointer; }
-  .qen.hidden { background: #f1efe8; color: #f1efe8; user-select: none; }
-  .qbtns { display: flex; gap: 6px; margin-top: 8px; }
-  .qbtn { flex: 1; font-size: 12px; padding: 5px 0; border-radius: 6px; border: 1px solid #d8d6cf; background: #fafaf8; cursor: pointer; color: #444; }
-  .tip { font-size: 12px; color: #8a5a10; background: #FAEEDA; border-radius: 8px; padding: 8px 12px; margin-top: 12px; }
-  .note { font-size: 13px; color: #6b6a66; background: #E6F1FB; border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; }
-  .statusbar { position: fixed; left: 0; right: 0; bottom: 0; background: #2c2c2a; color: #fff; text-align: center; font-size: 12px; padding: 6px 0; display: none; }
-  .statusbar.show { display: block; }
-  .offline { display: inline-block; margin-top: 14px; color: #185FA5; font-size: 13px; }
-  @media (max-width: 480px) {
+  .study-summary { padding: 16px; background: #e6efff; border: 1px solid #d5e3fa; border-radius: 18px; }
+  .study-summary h2 { margin: 0; font-size: 25px; line-height: 1.25; }
+  .study-summary p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+  .study-toolbar { position: sticky; top: 0; z-index: 1; padding: 9px 0; background: #f3f6fa; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .playall, .bigbtn { min-height: 48px; border: 1px solid transparent; border-radius: 12px; background: var(--blue); color: #fff; font-weight: 650; padding: 8px 12px; }
+  .playall[aria-pressed="true"] { background: #223955; }
+  .date-picker { position: relative; display: grid; place-items: center; min-height: 48px; padding: 0 12px; border: 1px solid #aabbd0; border-radius: 12px; background: #fff; color: var(--blue); font-weight: 650; }
+  .date-picker:focus-within { outline: 3px solid #075ab3; outline-offset: 2px; }
+  .date-picker select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+  .study-progress { grid-column: 1 / -1; color: var(--muted); font-size: 14px; margin: 0 2px; overflow-wrap: anywhere; }
+  .words { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .wrow { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; text-align: left; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
+  .wrow.playing { background: var(--wash); border-color: #437cc5; box-shadow: inset 3px 0 var(--blue); }
+  .wrow:active { background: var(--wash); }
+  .wtext { display: grid; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
+  .wen { font-size: 21px; font-weight: 700; line-height: 1.25; }
+  .wcn { font-size: 15px; color: var(--muted); }
+  .badge { width: fit-content; font-size: 12px; font-weight: 650; padding: 1px 7px; border-radius: 6px; }
+  .b-new { color: #50378a; background: #eee7fb; }
+  .b-old { color: #13604b; background: #e4f3ec; }
+  .spk { display: grid; place-items: center; width: 46px; height: 46px; flex: 0 0 46px; border-radius: 12px; background: var(--wash); font-size: 22px; }
+  .wrow.playing .spk { background: #cfdef5; }
+  .weekbar, .rowopts { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .wbtn, .optbtn, .qbtn { min-height: 44px; padding: 6px 10px; border: 1px solid #aabbd0; border-radius: 10px; background: #fff; font-size: 14px; font-weight: 600; }
+  .wbtn.active, .optbtn.active { background: var(--wash); color: var(--blue); border-color: var(--blue); }
+  .optbtn, .qbtn { flex: 1; }
+  .quizcard, .qcard { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+  .quizcard h3 { margin: 0; font-size: 18px; }
+  .bigbtn { width: 100%; }
+  .qgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 264px), 1fr)); gap: 8px; margin-top: 12px; }
+  .qnum, .qpos { color: var(--muted); font-size: 13px; }
+  .qcn { font-size: 18px; font-weight: 650; margin: 4px 0; }
+  .qen { font-size: 21px; font-weight: 650; overflow-wrap: anywhere; margin-top: 7px; padding: 6px 9px; border-radius: 8px; background: #e4f3ec; }
+  .qen.hidden { display: none; }
+  .qbtns { display: flex; gap: 8px; margin-top: 10px; }
+  .note, .tip, .quizinfo { color: var(--muted); font-size: 14px; }
+  .note, .tip { margin: 10px 0; }
+  .statusbar { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 2; background: #172843; color: #fff; border-radius: 12px; text-align: center; font-size: 14px; padding: 8px; visibility: hidden; pointer-events: none; }
+  .statusbar.show { visibility: visible; }
+  .offline { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; color: var(--blue); font-size: 14px; }
+  @media (max-width: 580px) {
     .words { grid-template-columns: minmax(0, 1fr); }
-    .wen, .wcn { white-space: normal; overflow-wrap: anywhere; }
   }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>初一英语 · 背词读音与周末抽默</h1>
-  <div class="sub">配合《每日背词默写明细表》使用 · 点单词播放读音 · 周末随机抽 30 个默写</div>
+  <h1 class="app-title">初一英语</h1>
+  <nav class="tabs" aria-label="学习模式">
+    <button type="button" class="tab active" id="tab-list" aria-controls="panel-list" aria-pressed="true" onclick="switchTab('list')">每日背词</button>
+    <button type="button" class="tab" id="tab-quiz" aria-controls="panel-quiz" aria-pressed="false" onclick="switchTab('quiz')">周末抽默</button>
+  </nav>
 
-  <div class="tabs">
-    <div class="tab active" id="tab-list" onclick="switchTab('list')">每日单词 · 点读</div>
-    <div class="tab" id="tab-quiz" onclick="switchTab('quiz')">周末抽默 30 词</div>
-  </div>
-
-  <div class="panel active" id="panel-list">
-    <div class="note">用法：点击任意单词即可播放读音。绿色标 = 小学词汇，紫色标 = 课本新词。每天背完可点"播放本日全部"听一遍。</div>
-    <div class="weekbar" id="weekbar-list"></div>
-    <div id="daylist"></div>
-  </div>
+  <section class="panel active" id="panel-list" aria-labelledby="study-heading">
+    <header class="study-summary">
+      <h2 id="study-heading"></h2>
+      <p id="study-date"></p>
+      <p id="study-detail"></p>
+    </header>
+    <div class="study-toolbar">
+      <button type="button" class="playall" id="playall" aria-pressed="false">播放全部</button>
+      <label class="date-picker">
+        <span aria-hidden="true">切换日期 ▾</span>
+        <select id="study-day" aria-label="切换背词日期"></select>
+      </label>
+      <p class="study-progress" id="study-progress" hidden></p>
+    </div>
+    <div id="daylist" class="words"></div>
+  </section>
 
   <div class="panel" id="panel-quiz">
-    <div class="note">用法：选好周次后点"开始随机抽取"，从本周周一至周五背过的单词中随机抽出（默认 30 个，与明细表一致）。孩子看中文写英文，家长点"看答案"核对，点"播放"可听读音辅助听写。写错的单词建议在纸质表上圈出来。</div>
+    <p class="note">选周次和题量。孩子看中文写英文，写完后点「看答案」核对。</p>
     <div class="weekbar" id="weekbar-quiz"></div>
     <div class="quizcard">
       <h3 id="quiz-weekname"></h3>
@@ -98,7 +118,7 @@
   </div>
   <a class="offline" href="./offline.html" download>下载原版离线点读页面</a>
 </div>
-<div class="statusbar" id="statusbar"></div>
+<div class="statusbar" id="statusbar" role="status"></div>
 
 <script>
 const WEEKS = [
@@ -209,23 +229,37 @@ const AUDIO_FILES = ["unit","starter unit","section","greet","spell","start","co
 const audioIds = new Map(AUDIO_FILES.map((word, i) => [word, i + 1]));
 const audio = new Audio();
 let playlist = [];
-let activePlayButton = null;
+let playingRow = null;
+let batchTotal = 0;
+const playAllButton = document.getElementById("playall");
+const progress = document.getElementById("study-progress");
+
+function highlightRow(row) {
+  if (playingRow) playingRow.classList.remove("playing");
+  playingRow = row;
+  if (playingRow) playingRow.classList.add("playing");
+}
 
 function stopPlayback() {
   audio.onended = null;
   audio.onerror = null;
   audio.pause();
   playlist = [];
-  if (activePlayButton) activePlayButton.textContent = "播放本日全部";
-  activePlayButton = null;
+  batchTotal = 0;
+  highlightRow(null);
+  playAllButton.textContent = "播放全部";
+  playAllButton.setAttribute("aria-pressed", "false");
+  progress.hidden = true;
+  progress.textContent = "";
 }
 
 function playNext() {
-  const word = playlist.shift();
-  if (word === undefined) {
+  const entry = playlist.shift();
+  if (!entry) {
     stopPlayback();
     return;
   }
+  const { word, row } = entry;
   const id = audioIds.get(word);
   if (id === undefined) {
     stopPlayback();
@@ -242,13 +276,21 @@ function playNext() {
   audio.onerror = handleError;
   audio.src = src;
   audio.play().then(() => {
-    if (audio.onerror === handleError) showStatus("正在朗读：" + word);
+    if (audio.onerror !== handleError) return;
+    highlightRow(row);
+    if (batchTotal) {
+      progress.textContent = `正在读 ${batchTotal - playlist.length} / ${batchTotal} · ${word}`;
+    } else if (!row) {
+      showStatus("正在朗读：" + word);
+    }
   }).catch(handleError);
 }
 
-function speak(word) {
+function speak(word, row = null) {
+  const wasPlaying = row && playingRow === row && !batchTotal;
   stopPlayback();
-  playlist = [word];
+  if (wasPlaying) return;
+  playlist = [{ word, row }];
   playNext();
 }
 function showStatus(msg){
@@ -261,100 +303,127 @@ function switchTab(t){
   stopPlayback();
   document.getElementById("tab-list").classList.toggle("active", t==="list");
   document.getElementById("tab-quiz").classList.toggle("active", t==="quiz");
+  document.getElementById("tab-list").setAttribute("aria-pressed", String(t === "list"));
+  document.getElementById("tab-quiz").setAttribute("aria-pressed", String(t === "quiz"));
   document.getElementById("panel-list").classList.toggle("active", t==="list");
   document.getElementById("panel-quiz").classList.toggle("active", t==="quiz");
 }
 
-function weekIndexForToday(){
+function localDate(){
   const now = new Date();
-  const today = [
+  return [
     now.getFullYear(),
     String(now.getMonth() + 1).padStart(2, "0"),
     String(now.getDate()).padStart(2, "0")
   ].join("-");
+}
+
+function weekIndexForToday(){
+  const today = localDate();
   for(let i=0;i<WEEKS.length;i++){
     if(today >= WEEKS[i].start && today <= WEEKS[i].end) return i;
   }
   return today < WEEKS[0].start ? 0 : WEEKS.length - 1;
 }
 
-let listWeek = weekIndexForToday();
-function renderWeekbar(containerId, quizMode){
-  const bar = document.getElementById(containerId);
-  bar.innerHTML = "";
-  WEEKS.forEach((wk,i)=>{
-    const b = document.createElement("button");
-    b.className = "wbtn" + ((quizMode? quizWeek : listWeek) === i ? " active" : "");
-    b.textContent = wk.name;
-    b.onclick = () => {
-      if (quizMode) {
-        if (quizWeek === i) return;
-        quizWeek = i;
-        resetQuiz();
-        renderWeekbar("weekbar-quiz", true);
-        renderQuizInfo();
-      } else {
-        if (listWeek === i) return;
-        stopPlayback();
-        listWeek = i;
-        renderWeekbar("weekbar-list", false);
-        renderDays();
-      }
+const studyDays = WEEKS.flatMap(week => week.days.map(day => {
+  const [, month, date] = day.d.match(/^(\d+)月(\d+)日/);
+  const year = Number(week.start.slice(0, 4)) + (Number(month) < Number(week.start.slice(5, 7)) ? 1 : 0);
+  const iso = [year, month.padStart(2, "0"), date.padStart(2, "0")].join("-");
+  return { ...day, iso, week: week.name };
+}));
+const today = localDate();
+const todayIndex = studyDays.findIndex(day => day.iso === today);
+const reviewIndex = studyDays.reduce((index, day, i) => day.iso < today && !day.rest ? i : index, 0);
+const defaultDay = todayIndex >= 0 ? todayIndex : reviewIndex;
+const dateSelect = document.getElementById("study-day");
+let dayIndex = defaultDay;
+
+function setupDates() {
+  let group;
+  studyDays.forEach((day, i) => {
+    if (!group || group.label !== day.week) {
+      group = document.createElement("optgroup");
+      group.label = day.week;
+      dateSelect.appendChild(group);
+    }
+    const option = document.createElement("option");
+    option.value = i;
+    option.textContent = day.d + (day.iso === today ? " · 今天" : "") + (day.rest ? " · 休息" : "");
+    group.appendChild(option);
+  });
+  dateSelect.value = String(dayIndex);
+  dateSelect.onchange = () => {
+    stopPlayback();
+    dayIndex = Number(dateSelect.value);
+    renderStudyDay();
+  };
+}
+
+function renderWeekbar(){
+  const bar = document.getElementById("weekbar-quiz");
+  bar.replaceChildren();
+  WEEKS.forEach((wk, i) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "wbtn" + (quizWeek === i ? " active" : "");
+    button.setAttribute("aria-pressed", String(quizWeek === i));
+    button.textContent = wk.name;
+    button.onclick = () => {
+      if (quizWeek === i) return;
+      quizWeek = i;
+      resetQuiz();
+      renderWeekbar();
+      renderQuizInfo();
+      bar.children[i].focus();
     };
-    bar.appendChild(b);
+    bar.appendChild(button);
   });
 }
 
 function wordRow(w){
-  const r = document.createElement("div");
-  r.className = "wrow";
-  r.innerHTML = `<span class="badge ${w[3]===0?"b-new":"b-old"}">${w[3]===0?"新":"小"}</span>
-    <div class="wtext"><div class="wen">${w[0]}</div><div class="wcn">${w[1]} ${w[2]}</div></div>
-    <span class="spk">🔊</span>`;
-  r.onclick = ()=>speak(sayify(w[0]));
-  return r;
+  const row = document.createElement("button");
+  row.type = "button";
+  row.className = "wrow";
+  row.innerHTML = `<span class="wtext">
+    <span class="wen" lang="en"></span>
+    <span class="wcn"></span>
+    <span class="badge ${w[3] === 0 ? "b-new" : "b-old"}">${w[3] === 0 ? "课本新词" : "小学复习"}</span>
+    </span><span class="spk" aria-hidden="true">🔊</span>`;
+  row.querySelector(".wen").textContent = w[0];
+  row.querySelector(".wcn").textContent = `${w[1]} ${w[2]}`;
+  row.setAttribute("aria-label", `点读 ${w[0]}，${w[2]}`);
+  row.onclick = () => speak(sayify(w[0]), row);
+  return row;
 }
 
-function renderDays(){
-  const box = document.getElementById("daylist");
-  box.innerHTML = "";
-  const wk = WEEKS[listWeek];
-  wk.days.forEach(day=>{
-    const c = document.createElement("div");
-    c.className = "daycard";
-    const title = document.createElement("div");
-    title.className = "daytitle";
-    title.textContent = day.d;
-    if(day.rest){
-      c.appendChild(title);
-      const m = document.createElement("div");
-      m.className = "daymeta"; m.textContent = day.rest;
-      c.appendChild(m); box.appendChild(c); return;
-    }
-    const nNew = day.w.filter(x=>x[3]===0).length;
-    const nOld = day.w.filter(x=>x[3]===1).length;
-    const meta = document.createElement("div");
-    meta.className = "daymeta";
-    meta.textContent = `课本新词 ${nNew} 个 ＋ 小学词汇 ${nOld} 个`;
-    const pa = document.createElement("button");
-    pa.className = "playall"; pa.textContent = "播放本日全部";
-    pa.onclick = () => {
-      const isPlaying = activePlayButton === pa;
-      stopPlayback();
-      if (isPlaying) return;
-      playlist = day.w.map(w => sayify(w[0]));
-      activePlayButton = pa;
-      pa.textContent = "停止播放";
-      playNext();
-    };
-    title.appendChild(pa);
-    c.appendChild(title); c.appendChild(meta);
-    const grid = document.createElement("div");
-    grid.className = "words";
-    day.w.forEach(w=>grid.appendChild(wordRow(w)));
-    c.appendChild(grid);
-    box.appendChild(c);
-  });
+function renderStudyDay(){
+  const day = studyDays[dayIndex];
+  const isToday = day.iso === today;
+  const isReview = todayIndex < 0 && dayIndex === defaultDay && today >= studyDays[0].iso;
+  const heading = day.rest ? (isToday ? "今日休息" : "休息日") : isToday ? "今日背词" : isReview ? "复习单词" : "每日背词";
+  document.getElementById("study-heading").textContent = heading;
+  document.getElementById("study-date").textContent = `${day.week} · ${day.d}`;
+  const words = day.rest ? [] : day.w;
+  const newCount = words.filter(w => w[3] === 0).length;
+  const detail = day.rest ? day.rest : `${words.length} 个词 · 课本新词 ${newCount} · 小学复习 ${words.length - newCount}`;
+  document.getElementById("study-detail").textContent = detail;
+  playAllButton.hidden = !words.length;
+
+  const rows = words.map(wordRow);
+  document.getElementById("daylist").replaceChildren(...rows);
+  playAllButton.onclick = () => {
+    const wasPlaying = batchTotal > 0;
+    stopPlayback();
+    if (wasPlaying) return;
+    playlist = words.map((w, i) => ({ word: sayify(w[0]), row: rows[i] }));
+    batchTotal = playlist.length;
+    playAllButton.textContent = "停止播放";
+    playAllButton.setAttribute("aria-pressed", "true");
+    progress.textContent = "正在准备播放…";
+    progress.hidden = false;
+    playNext();
+  };
 }
 
 let quizWeek = weekIndexForToday();
@@ -416,7 +485,7 @@ function renderQuizGrid(){
     c.innerHTML = `<div class="qnum">第 ${i+1} 题 · 来自 ${day}</div>
       <div class="qcn">${w[2]}</div>
       <div class="qpos">${w[1]} · <span class="badge ${w[3]===0?"b-new":"b-old"}">${w[3]===0?"新词":"小学"}</span></div>
-      <div class="qen hidden" onclick="this.classList.toggle('hidden')">${w[0]}</div>
+      <div class="qen hidden" >${w[0]}</div>
       <div class="qbtns">
         <button class="qbtn" onclick="speak(sayify('${w[0].replace(/'/g,"\\'").replace(/"/g,"") }'))">🔊 播放读音</button>
         <button class="qbtn" onclick="this.closest('.qcard').querySelector('.qen').classList.remove('hidden')">看答案</button>
@@ -444,9 +513,9 @@ function shuffleAgain(){
   renderQuizGrid();
 }
 
-renderWeekbar("weekbar-list", false);
-renderWeekbar("weekbar-quiz", true);
-renderDays();
+setupDates();
+renderStudyDay();
+renderWeekbar();
 renderQuizInfo();
 </script>
 </body>
